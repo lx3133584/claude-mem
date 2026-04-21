@@ -29,8 +29,11 @@ import {
   type WorkerRef
 } from './agents/index.js';
 
-// OpenRouter API endpoint
-const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+// OpenRouter API endpoint (override with CLAUDE_MEM_OPENROUTER_BASE_URL to point at any
+// OpenAI-compatible chat-completions endpoint, e.g. an internal gateway)
+const OPENROUTER_API_URL =
+  process.env.CLAUDE_MEM_OPENROUTER_BASE_URL?.replace(/\/$/, '') ??
+  'https://openrouter.ai/api/v1/chat/completions';
 
 // Context window management constants (defaults, overridable via settings)
 const DEFAULT_MAX_CONTEXT_MESSAGES = 20;  // Maximum messages to keep in conversation history
